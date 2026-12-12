@@ -1,0 +1,30 @@
+# 实验 A 组（工具组）：headless 原生提示词 + dsh-openocd 五个工具。
+#
+# 用法（仓库根）：
+#   dsh --profile headless --patch <本文件绝对路径> "<task>"
+# 或经 bench/run-ab.mjs 自动调用。
+#
+# 与 B 组的唯一差别就是下面 dsh-openocd 那一行 —— 提示词、其余工具面完全相同。
+# 改用 headless 原生提示词而非 Claude 英文预设，是因为后者在 headless 下装不上：
+#   * headless bundle 不组合 agent-preset-registry（见其 src/index.ts 注释），
+#     预设声明再正确也无人读取；
+#   * dsh-claude-preset 若平铺到顶层，会在注册 `harness:identity` 时与已有的
+#     同 section 冲突，报 `already registered`（实测），且它还需要 agentPresets 服务。
+# 所以本实验测的是「有无定型工具」这一个变量，不是「提示词风格」。
+- insert:
+    - id: dsh-openocd
+      # 用 file:// 绝对路径，不用包名：headless profile 的 node_modules 里没有
+      # dsh-openocd，写包名会静默失败（stderr 空、--dump-config 照常列出、
+      # 模型始终看不到工具）。
+      name: 'file:///D:/docker_and_big_models/开源仓库-分析区/dsh-openocd/index.js'
+      config: {}
+
+# headless profile 默认把凭据三层全关（其 README 明写）。不补这三行，真跑模型
+# 会直接 MISSING_CREDENTIAL。密钥来自 ~/.dsh/.credentials.yaml 的 refs。
+# 与分组无关，两组都必须有。
+- id: credentials
+  disabled: false
+- id: authorization
+  disabled: false
+- id: deepseek-account
+  disabled: false

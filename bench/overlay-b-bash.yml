@@ -1,0 +1,21 @@
+# 实验 B 组（对照组）：headless 原生提示词，**不提供** openocd 工具。
+#
+# 与 A 组唯一的差别是这里没有 dsh-openocd 那一行：模型只能用 bash 里的
+# `openocd` 命令行。其余（提示词、工具面、凭据）逐字相同，否则测的就不是
+# 「工具 vs 命令行」了。
+#
+# 用法（仓库根）：
+#   dsh --profile headless --patch <本文件绝对路径> "<task>"
+# 或经 bench/run-ab.mjs 自动调用。
+
+# ── B 组：这里刻意没有 dsh-openocd。模型只能用 bash 的 openocd 命令行。 ──
+
+# headless profile 默认把凭据三层全关（其 README 明写）。不补这三行，真跑模型
+# 会直接 MISSING_CREDENTIAL。密钥来自 ~/.dsh/.credentials.yaml 的 refs。
+# 与分组无关，两组都必须有 —— 与 A 组逐字相同。
+- id: credentials
+  disabled: false
+- id: authorization
+  disabled: false
+- id: deepseek-account
+  disabled: false

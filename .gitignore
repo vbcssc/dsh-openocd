@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+__pycache__/
+*.pyc
+
+# 基准测试运行记录（生成产物）
+bench/runs/

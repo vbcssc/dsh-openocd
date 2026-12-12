@@ -1,0 +1,22 @@
+{
+  "name": "dsh-openocd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenOCD 片上调试工具：烧录、按符号读内存、复位、原始命令逃生口",
+  "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "openocd", "jtag", "swd", "stm32", "embedded"],
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "src", "cordis.patch.yml", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify": "node verify/registry.mjs && node verify/schema.mjs"
+  },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } },
+  "peerDependencies": { "@deepseek-ai/cordis": "*" }
+}

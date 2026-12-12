@@ -1,0 +1,11 @@
+# dsh-openocd 的 bundle 层：往当前 profile 插一行插件。
+#
+# 装成 bundle（profile 的 dsh.profile.bundles 里列本包名）时，装配器读这一层，
+# 四个工具随之注册。
+#
+# 桌面版（Electron）的 profile 由应用独占，CLI 装不进 bundle；那种情况改用
+# profile 顶层 cordis.patch.yml 里一条等价的 insert，name 写成指向 index.js 的绝对路径。
+- insert:
+    - id: dsh-openocd
+      name: dsh-openocd
+      config: {}
